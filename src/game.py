@@ -129,7 +129,7 @@ class Game:
         direction = 1 if going_left else -1
         b.vx = direction * b.speed * math.cos(angle)
         b.vy = b.speed * math.sin(angle)
-        # sacar la bola de la raqueta para no atascarla
+        # don't let the ball mix with paddle
         b.x = paddle.x + paddle.w if going_left else paddle.x - b.size
 
     def _check_goal(self):
