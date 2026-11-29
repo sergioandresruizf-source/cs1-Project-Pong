@@ -15,14 +15,14 @@ def main():
     screen = pygame.display.set_mode((WIDTH, HEIGHT))
     pygame.display.set_caption("Pong")
     clock = pygame.time.Clock()
-    big = PixelFont("PONGfont.png", escala=5)     # letras de 80 px
-    small = PixelFont("PONGfont.png", escala=3)   # letras de 48 px
+    big = PixelFont("PONGfont.png", scale=5)     # 80 px characters
+    small = PixelFont("PONGfont.png", scale=3)   # 48 px characters
 
     paleta = load_image("Paleta.png", (PADDLE_W, PADDLE_H))
     sprites = {
-        "paleta_izq": tint(paleta, BLUE),
-        "paleta_der": tint(paleta, RED),
-        "pelota": load_image("Pelota.png", (BALL_SIZE, BALL_SIZE)),
+        "left_paddle": tint(paleta, BLUE),
+        "right_paddle": tint(paleta, RED),
+        "ball": load_image("Pelota.png", (BALL_SIZE, BALL_SIZE)),
     }
 
     game, bot = Game(), SimpleBot()
