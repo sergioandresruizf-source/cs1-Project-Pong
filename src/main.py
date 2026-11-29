@@ -20,8 +20,8 @@ def main():
 
     paleta = load_image("Paleta.png", (PADDLE_W, PADDLE_H))
     sprites = {
-        "paleta_izq": tint(paleta, AZUL),
-        "paleta_der": tint(paleta, ROJO),
+        "paleta_izq": tint(paleta, BLUE),
+        "paleta_der": tint(paleta, RED),
         "pelota": load_image("Pelota.png", (BALL_SIZE, BALL_SIZE)),
     }
 
