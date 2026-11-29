@@ -1,58 +1,96 @@
-"""Visual resources like text font() or sprites"""
+"""
+Team 7 - Pong
+Members: Sergio Ruiz, Juan Velasquez, Davinson Lozano, Daniel Fajardo
+Module: visual resources (pixel font, sprites) and drawing functions.
+"""
 import os
 import pygame
+from config import WIDTH, HEIGHT, WHITE
 
 # Folder with PNG images (src/assets).
-CARPETA_ASSETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets")
+ASSETS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets")
 
-# Split the characters in PONGfont.png.
-# Every row has 8 characters.
-ORDEN = (
+# Character order in PONGfont.png (8 characters per row).
+CHAR_ORDER = (
     "ABCDEFGH"
     "IJKLMNOP"
     "QRSTUVWX"
     "YZ123456"
     "7890,.-_"
     "@/*+%'#!"
-    "¡?¿\\&\":;"  #Here we use \ for avoid strings issues
+    "¡?¿\\&\":;"  # \\ escapes the backslash inside the string
     "=←↓→↑|()"
 )
 
 
-def cargar_imagen(nombre, tamaño=None):
-    """Charge image from assets/ and give scale"""
-    img = pygame.image.load(os.path.join(CARPETA_ASSETS, nombre)).convert_alpha()
-    if tamaño is not None:
-        img = pygame.transform.scale(img, tamaño)
+
+def load_image(name, size=None):
+    """Load an image from assets/ and optionally scale it to size (w, h)."""
+    img = pygame.image.load(os.path.join(ASSETS_DIR, name)).convert_alpha()
+    if size is not None:
+        img = pygame.transform.scale(img, size)
     return img
 
 
-def teñir(img, color):
-    """Give the possibility of paint the sprites with (R,G,B)"""
-    copia = img.copy()
-    copia.fill(color + (255,), special_flags=pygame.BLEND_RGBA_MULT)
-    return copia
+def tint(img, color):
+    """Return a copy of img multiplied by an (R, G, B) color."""
+    copy = img.copy()
+    copy.fill(color + (255,), special_flags=pygame.BLEND_RGBA_MULT)
+    return copy
 
 
-class FuentePixel:
-    """Write text with image format (spritesheet)."""
+def draw_text(screen, font, text, center):
+    """Draw text centered at the given (x, y) position."""
+    img = font.render(text)
+    screen.blit(img, img.get_rect(center=center))
 
-    def __init__(self, nombre, escala=4, celda=16, columnas=8):
-        hoja = cargar_imagen(nombre)
-        self.ancho = celda * escala
-        self.letras = {}
-        for i, ch in enumerate(ORDEN):
-            x = (i % columnas) * celda
-            y = (i // columnas) * celda
-            glifo = hoja.subsurface((x, y, celda, celda))
-            self.letras[ch] = pygame.transform.scale(glifo, (self.ancho, self.ancho))
 
-    def render(self, texto, color=(255, 255, 255)):
-        texto = texto.upper()
-        sup = pygame.Surface((len(texto) * self.ancho, self.ancho), pygame.SRCALPHA)
-        for i, ch in enumerate(texto):
-            if ch in self.letras:
-                sup.blit(self.letras[ch], (i * self.ancho, 0))
+def draw_menu(screen, big, small):
+    """Draw the main menu scene."""
+    draw_text(screen, big, "PONG", (WIDTH // 2, 270))
+    draw_text(screen, small, "PLAY!", (WIDTH // 2, 435))
+    pygame.draw.line(screen, WHITE, (378, 482), (657, 482), 1)
+    draw_text(screen, small, "ENTER", (WIDTH // 2, 540))
+
+
+def draw_game(screen, game, big, small, sprites):
+    """Draw the court, paddles, ball and score."""
+    pygame.draw.rect(screen, WHITE, (WIDTH // 2 - 2, 0, 5, HEIGHT))
+    screen.blit(sprites["left_paddle"], game.left.rect)
+    screen.blit(sprites["right_paddle"], game.right.rect)
+    screen.blit(sprites["ball"], game.ball.rect)
+    draw_text(screen, big, str(game.score["left"]), (250, 45))
+    draw_text(screen, big, str(game.score["right"]), (775, 45))
+    draw_text(screen, small, "AI", (975, 38))
+
+
+def draw_gameover(screen, game, big, small):
+    """Draw the winner message over the final game screen."""
+    msg = "YOU WIN" if game.winner == "left" else "AI WINS"
+    draw_text(screen, big, msg, (WIDTH // 2, 300))
+    draw_text(screen, small, "ENTER", (WIDTH // 2, 450))
+
+
+class PixelFont:
+    """Render text using a spritesheet image as the font."""
+
+    def __init__(self, name, scale=4, cell=16, columns=8):
+        sheet = load_image(name)
+        self.width = cell * scale
+        self.glyphs = {}
+        for i, ch in enumerate(CHAR_ORDER):
+            x = (i % columns) * cell
+            y = (i // columns) * cell
+            glyph = sheet.subsurface((x, y, cell, cell))
+            self.glyphs[ch] = pygame.transform.scale(glyph, (self.width, self.width))
+
+    def render(self, text, color=(255, 255, 255)):
+        """Return a Surface with the text drawn in the given color."""
+        text = text.upper()
+        surface = pygame.Surface((len(text) * self.width, self.width), pygame.SRCALPHA)
+        for i, ch in enumerate(text):
+            if ch in self.glyphs:
+                surface.blit(self.glyphs[ch], (i * self.width, 0))
         if color != (255, 255, 255):
-            sup = teñir(sup, color)
-        return sup
+            surface = tint(surface, color)
+        return surface
