@@ -2,7 +2,7 @@
 import sys
 import pygame
 from config import *
-from physics import Game
+from game import Game
 from bot import SimpleBot
 from ui import FuentePixel, cargar_imagen, teñir
 
