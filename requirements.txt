@@ -1,0 +1,2 @@
+# Team 7 - Pong: external dependencies
+pygame>=2.5
