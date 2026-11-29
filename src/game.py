@@ -76,7 +76,7 @@ class Game:
         self.serve_dir = random.choice([-1, 1])
         self.ball.reset()
 
-    # Fisics
+    # Physics
     def update(self, dt, left_dir, right_dir):
         if self.state == "gameover":
             return
