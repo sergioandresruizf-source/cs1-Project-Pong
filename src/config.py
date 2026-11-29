@@ -1,4 +1,8 @@
-"""The constants of the game."""
+"""
+Team 7 - Pong
+Members: Sergio Ruiz, Juan Velasquez, Davinson Lozano, Daniel Fajardo
+Module: shared constants (screen, paddles, ball, colors) used across all files.
+"""
 import math
 
 WIDTH, HEIGHT = 1024, 768
@@ -16,3 +20,8 @@ MAX_BOUNCE_ANGLE = math.radians(60)
 
 SERVE_DELAY = 1.0           # seconds before restart after a goal
 WIN_SCORE = 7
+
+WHITE = (255, 255, 255)
+BLACK = (0, 0, 0)
+BLUE = (90, 200, 255)
+RED = (255, 90, 90)
