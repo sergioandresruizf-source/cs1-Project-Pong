@@ -7,7 +7,7 @@ import sys
 import pygame
 from config import WIDTH, HEIGHT, FPS, PADDLE_W, PADDLE_H, BALL_SIZE, BLACK, BLUE, RED
 from game import Game
-from opponent import SimpleBot
+from opponent import BacktrackingBot
 from ui import PixelFont, load_image, tint, draw_menu, draw_game, draw_gameover
 
 def main():
@@ -25,7 +25,7 @@ def main():
         "ball": load_image("Pelota.png", (BALL_SIZE, BALL_SIZE)),
     }
 
-    game, bot = Game(), SimpleBot()
+    game, bot = Game(), BacktrackingBot.from_preset("easy")
     scene = "menu"  # menu | game | gameover
 
     while True:
@@ -52,7 +52,6 @@ def main():
             draw_game(screen, game, big, small, sprites)
             draw_gameover(screen, game, big, small)
         pygame.display.flip()
-
 
 if __name__ == "__main__":
     main()
