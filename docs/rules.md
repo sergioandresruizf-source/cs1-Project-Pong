@@ -41,6 +41,10 @@ All values come from `src/config.py`.
 - The left player (human) scores when the ball completely leaves the court through the right edge.
 - The first player to reach 7 points wins. There is no "win by 2" rule.
 
+
+### Game over example screenshot
+![AI WINS](img/gameover.png)
+
 ## Ball physics
 - **Movement:** the position is updated with the real time between frames (`dt`), so the speed is the same on fast and slow computers.
 - **Wall bounce:** when the ball touches the top or bottom wall, its vertical velocity changes sign and the ball is placed back inside the court.
