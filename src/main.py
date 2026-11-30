@@ -25,7 +25,7 @@ def main():
         "ball": load_image("Pelota.png", (BALL_SIZE, BALL_SIZE)),
     }
 
-    game, bot = Game(), BacktrackingBot.from_preset("normal")
+    game, bot = Game(), BacktrackingBot.from_preset("easy")
     scene = "menu"  # menu | game | gameover
 
     while True:

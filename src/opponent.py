@@ -111,19 +111,25 @@ class BacktrackingBot:
     Paddle.move does y += direction * speed * dt, and y grows downwards on the
     screen, so 1 moves the paddle DOWN and -1 moves it UP.
 
-    speed_factor: fraction of PADDLE_SPEED the bot really uses (difficulty).
-    error_px: random error of the predicted height, fixed for each approach.
-    aim: False = only chase the ball, True = search the best hit zone."""
+    Difficulty knobs (the backtracking search is always used):
+    speed_factor: fraction of PADDLE_SPEED the bot really uses (lower = easier).
+    error_px: random error of the predicted height, fixed for each approach
+        (higher = easier).
+    react: fraction of the court width the ball must cross before the bot starts
+        to react (higher = less time to get there = easier).
+    aim: False = only chase the ball (no search), True = search the best hit zone."""
 
     PRESETS = {
-        "easy": dict(speed_factor=0.55, error_px=55.0, aim=False),
-        "normal": dict(speed_factor=0.75, error_px=30.0, aim=True),
-        "hard": dict(speed_factor=0.95, error_px=10.0, aim=True),
+        "easy": dict(speed_factor=0.4, error_px=70.0, react=0.6, aim=True),
+        "normal": dict(speed_factor=0.5, error_px=45.0, react=0.5, aim=True),
+        "hard": dict(speed_factor=0.7, error_px=30.0, react=0.4, aim=True),
     }
 
-    def __init__(self, speed_factor=0.75, error_px=30.0, aim=True, seed=None):
+    def __init__(self, speed_factor=0.5, error_px=45.0, react=0.6, aim=True,
+                 seed=None):
         self.speed_factor = speed_factor
         self.error_px = error_px
+        self.react_x = react * WIDTH
         self.aim = aim
         self._rng = random.Random(seed)
         self._approaching = False
@@ -138,8 +144,8 @@ class BacktrackingBot:
     def decide(self, game):
         ball = game.ball
         mine = game.right.center_y
-        if game.state != "playing" or ball.vx <= 0:
-            # ball going away (or waiting for the serve): go back to the center
+        if game.state != "playing" or ball.vx <= 0 or ball.x < self.react_x:
+            # ball going away, still far, or waiting for the serve: stay at the center
             self._approaching = False
             self._offset = None
             target = HEIGHT / 2
