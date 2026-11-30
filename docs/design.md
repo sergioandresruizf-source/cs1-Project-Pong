@@ -7,13 +7,31 @@ The code is split so that game logic, opponent and rendering can change independ
 |---|---|---|
 | `main.py` | Entry point, main loop, scene switching and keyboard input | `config`, `game`, `opponent`, `ui` |
 | `game.py` | `Paddle`, `Ball` and `Game` classes: movement, collisions, score and match state | `config` |
-| `opponent.py` | Computer opponent decision making | `config` |
+| `opponent.py` | BacktrackingBot (trajectory simulation, candidate search with pruning, difficulty presets) and SimpleBot | `config` |
 | `ui.py` | Drawing of each scene, pixel font (`PixelFont`) and sprite loading | `config` |
 | `config.py` | Shared constants (screen, paddles, ball, colors) | — |
 
 ## 2. Class diagram
 ```mermaid
 classDiagram
+        class BacktrackingBot {
+        +speed_factor: float
+        +error_px: float
+        +react_x: float
+        +aim: bool
+        +PRESETS: dict
+        +from_preset(name, seed) BacktrackingBot
+        +decide(game) int
+        -_may_move() bool
+        -_direction_to(current, target) int
+    }
+    class opponent_functions {
+        <<module>>
+        +simulate_flight(x, y, vx, vy, target_x) (t, y)
+        +choose_paddle_target(...) (target_y, offset)
+    }
+    BacktrackingBot ..> Game : reads
+    BacktrackingBot ..> opponent_functions : uses
     class Paddle {
         +x: float
         +y: float
@@ -80,6 +98,7 @@ Each frame `main.py`:
 5. Draws the current scene with the functions in `ui.py`.
 
 The opponent only **reads** the game state; it never changes it. This is what allows testing it with a game created in a test, without a window.
+The search functions simulate_flight and choose_paddle_target receive only numbers (position, velocity, paddle heights) and do not import pygame or game.py, so they can be tested without creating a Game.
 
 ## 5. Design decisions
 | Decision | Alternative | Reason |
@@ -91,6 +110,10 @@ The opponent only **reads** the game state; it never changes it. This is what al
 | Constants in `config.py` | Numbers written in each file | Changing one value updates the whole game |
 | Own pixel font from a spritesheet | System font | Consistent retro look on every computer |
 | One paddle sprite tinted blue/red | Two separate images | Fewer assets to maintain |
+|Simulate the ball step by step with the same dt and bounce rule as Game | Closed-form "mirror" formula | Same behaviour as the real physics, easy to explain and to test |
+| Search over 9 hit zones with pruning | Always aim at the paddle center | Lets the bot choose the return angle that is hardest for the human |
+| Difficulty presets (speed, error, reaction distance) | A perfect bot | The course requires the game to be winnable |
+| Fixed random error per approach | New random error every frame | Avoids a shaking paddle and behaves more like a human |
 
 ## 6. User interface
 | Scene | Contents |
@@ -98,7 +121,8 @@ The opponent only **reads** the game state; it never changes it. This is what al
 | Menu | "PONG" title, "PLAY!" and "ENTER" |
 | Game | Center line, blue paddle (left), red paddle (right), ball, score of each player and "AI" label |
 | Game over | Final game screen with "YOU WIN" or "AI WINS" and "ENTER" |
-
+### Wireframe game
+![Wireframe game](img/wireframe.png)
 ### Menu
 ![Menu](img/menu.png)
 ### Game
