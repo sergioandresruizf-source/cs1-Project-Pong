@@ -4,7 +4,7 @@
 > Team 7 · Professor: Eng. Carlos Andrés Sierra, M.Sc.
 
 ## Abstract
-Pong is a classic two-player arcade game in which each player controls a paddle and tries to make the ball pass the opponent's side. In this project a human player competes against a computer-controlled paddle. The game is written in Python with Pygame and is organized in independent modules for game logic, opponent decision making and rendering, so the opponent can be tested without opening a window. The opponent is being developed to predict the ball trajectory and use backtracking over candidate paddle positions to choose where to move.
+Pong is a classic two-player arcade game in which each player controls a paddle and tries to make the ball pass the opponent's side. In this project a human player competes against a computer-controlled paddle. The game is written in Python with Pygame and is organized in independent modules for game logic, opponent decision making and rendering, so the opponent can be tested without opening a window. The opponent predicts the ball trajectory, explores candidate paddle positions, discards the ones it cannot reach in time, and keeps the one whose return is hardest for the human player. It offers three difficulty presets (easy, normal and hard).
 
 ### Screenshot
 ![Gameplay](docs/img/game.png)
@@ -52,7 +52,16 @@ The human player controls the **left (blue)** paddle and the computer controls t
 Main rules: the ball speeds up 5 % after every paddle hit, the bounce angle depends on where the ball hits the paddle, and after a goal the ball is served toward the player who conceded. The complete rules are in [docs/rules.md](docs/rules.md).
 
 ## The AI opponent
-The current version uses a simple opponent that follows the vertical position of the ball. A predictive opponent based on trajectory simulation and backtracking is in development; its description, pseudocode and complexity analysis will be in [docs/algorithm.md](docs/algorithm.md).
+The computer paddle is controlled by BacktrackingBot (src/opponent.py). Every frame in which the ball is coming toward it, the bot:
+
+1. Simulates the ball flight, including wall bounces, until it reaches the right paddle (arrival time and height).
+2. Tries 9 candidate hit zones on the paddle; each zone produces a different bounce angle.
+3. Discards a candidate if the paddle would leave the court or cannot arrive before the ball.
+4. Simulates the return flight of the remaining candidates and keeps the one that is hardest for the human to reach.
+
+The difficulty is controlled by three presets that change the paddle speed, the prediction error and how late the bot starts to react. The game currently starts in easy mode. The original SimpleBot, which only follows the ball, is kept as a reference for bot-vs-bot tests.
+
+The pseudocode and complexity analysis are in [docs/algorithm.md](docs/algorithm.md).
 
 ## Repository structure
 ```
@@ -60,7 +69,7 @@ cs1-Project-Pong/
 ├── src/
 │   ├── main.py        # Entry point, main loop and scene switching
 │   ├── game.py        # Paddle, Ball and Game: physics, collisions, score
-│   ├── opponent.py    # Computer opponent decision making
+│   ├── opponent.py    # # BacktrackingBot (AI) and SimpleBot (reference)
 │   ├── ui.py          # Drawing functions, pixel font and sprites
 │   ├── config.py      # Shared constants
 │   ├── tests.py       # Unit tests
