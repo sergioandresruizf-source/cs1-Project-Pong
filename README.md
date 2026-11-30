@@ -6,6 +6,9 @@
 ## Abstract
 Pong is a classic two-player arcade game in which each player controls a paddle and tries to make the ball pass the opponent's side. In this project a human player competes against a computer-controlled paddle. The game is written in Python with Pygame and is organized in independent modules for game logic, opponent decision making and rendering, so the opponent can be tested without opening a window. The opponent is being developed to predict the ball trajectory and use backtracking over candidate paddle positions to choose where to move.
 
+### Screenshot
+![Gameplay](docs/img/game.png)
+
 ## Methodology
 - **Design first:** rules, pseudocode, state representation and a Pygame wireframe.
 - **Modular architecture:** game logic (`game.py`), opponent (`opponent.py`) and rendering (`ui.py`) are separate modules that share constants from `config.py`.
