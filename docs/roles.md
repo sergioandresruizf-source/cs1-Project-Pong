@@ -25,8 +25,8 @@ All members must be able to explain every module, especially the opponent algori
 - Unit tests for the game logic and the opponent (`tests.py`).
 
 ### Daniel Fajardo — Testing and Documentation
-- Bot-vs-bot and human-vs-bot experiments and their results.
 - Technical report and review of the documentation.
+- Paper, slides, reports and poster.
 
 ## Workflow
 - **Branches:** `feature/<name>` for new features, `refactor/<name>` for code reorganization, `docs/<name>` for documentation, `fix/<name>` for bug fixes.
