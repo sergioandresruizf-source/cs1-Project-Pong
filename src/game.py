@@ -1,8 +1,15 @@
-"""Physics of the game."""
+"""
+Team 7 - Pong
+Members: Sergio Ruiz, Juan Velasquez, Davinson Lozano, Daniel Fajardo
+Module: physics in game logic.
+"""
+
 import math
 import random
 import pygame
-from config import *
+from config import (HEIGHT, PADDLE_H, PADDLE_W, PADDLE_SPEED, 
+BALL_SIZE, BALL_SPEED_INIT, PADDLE_MARGIN, MAX_BOUNCE_ANGLE,
+BALL_SPEED_UP, WIN_SCORE, BALL_SPEED_MAX, SERVE_DELAY, WIDTH)
 
 
 class Paddle:
@@ -69,7 +76,7 @@ class Game:
         self.serve_dir = random.choice([-1, 1])
         self.ball.reset()
 
-    # Fisics
+    # Physics
     def update(self, dt, left_dir, right_dir):
         if self.state == "gameover":
             return
@@ -122,7 +129,7 @@ class Game:
         direction = 1 if going_left else -1
         b.vx = direction * b.speed * math.cos(angle)
         b.vy = b.speed * math.sin(angle)
-        # sacar la bola de la raqueta para no atascarla
+        # don't let the ball mix with paddle
         b.x = paddle.x + paddle.w if going_left else paddle.x - b.size
 
     def _check_goal(self):
