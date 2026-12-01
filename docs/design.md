@@ -98,7 +98,7 @@ Each frame `main.py`:
 5. Draws the current scene with the functions in `ui.py`.
 
 The opponent only **reads** the game state; it never changes it. This is what allows testing it with a game created in a test, without a window.
-The search functions simulate_flight and choose_paddle_target receive only numbers (position, velocity, paddle heights) and do not import pygame or game.py, so they can be tested without creating a Game.
+The search functions simulate_flight and choose_paddle_target receive only numbers (position, velocity, paddle heights) and do not import pygame or `game.py`, so they can be tested without creating a Game.
 
 ## 5. Design decisions
 | Decision | Alternative | Reason |
