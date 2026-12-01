@@ -1,2 +1,82 @@
-# cs1-Project-Pong
-Algorithmic implementation of the classic Pong game
+# Pong with an AI Opponent
+
+> Computer Sciences I (2026-III) · Universidad Distrital Francisco José de Caldas
+> Team 7 · Professor: Eng. Carlos Andrés Sierra, M.Sc.
+
+## Abstract
+Pong is a classic two-player arcade game in which each player controls a paddle and tries to make the ball pass the opponent's side. In this project a human player competes against a computer-controlled paddle. The game is written in Python with Pygame and is organized in independent modules for game logic, opponent decision making and rendering, so the opponent can be tested without opening a window. The opponent is being developed to predict the ball trajectory and use backtracking over candidate paddle positions to choose where to move.
+
+### Screenshot
+![Gameplay](docs/img/game.png)
+
+## Methodology
+- **Design first:** rules, pseudocode, state representation and a Pygame wireframe.
+- **Modular architecture:** game logic (`game.py`), opponent (`opponent.py`) and rendering (`ui.py`) are separate modules that share constants from `config.py`.
+- **Iterative development:** each component is developed in its own branch (`feature/...`, `refactor/...`, `docs/...`) and merged into `main` through Pull Requests.
+- **Validation:** unit tests and bot-vs-bot / human-vs-bot matches, documented in [docs/testing.md](docs/testing.md).
+
+## Team
+| Member | GitHub | Main role |
+|---|---|---|
+| Sergio Ruiz | [@sergioandresruizf-source](https://github.com/sergioandresruizf-source) | UI Developer |
+| Juan Velasquez | [@Juanchirrix](https://github.com/Juanchirrix) | Game Logic Developer |
+| Davinson Lozano | [@DavisLoz124](https://github.com/DavisLoz124) | AI Algorithm Developer |
+| Daniel Fajardo | [@DANZKOR](https://github.com/DANZKOR) | Testing and Documentation |
+
+## Requirements
+- Python 3.9 or newer
+- pygame 2.5 or newer (the only external dependency)
+
+## Setup
+```bash
+git clone https://github.com/sergioandresruizf-source/cs1-Project-Pong.git
+cd cs1-Project-Pong
+pip install -r requirements.txt
+```
+
+## How to run
+```bash
+python src/main.py
+```
+
+## How to play
+The human player controls the **left (blue)** paddle and the computer controls the **right (red)** paddle. The first player to reach **7 points** wins.
+
+| Key | Action |
+|---|---|
+| `W` / `↑` | Move paddle up |
+| `S` / `↓` | Move paddle down |
+| `Enter` / `Space` | Start a match (menu) or play again (game over) |
+| `Esc` | Quit |
+
+Main rules: the ball speeds up 5 % after every paddle hit, the bounce angle depends on where the ball hits the paddle, and after a goal the ball is served toward the player who conceded. The complete rules are in [docs/rules.md](docs/rules.md).
+
+## The AI opponent
+The current version uses a simple opponent that follows the vertical position of the ball. A predictive opponent based on trajectory simulation and backtracking is in development; its description, pseudocode and complexity analysis will be in [docs/algorithm.md](docs/algorithm.md).
+
+## Repository structure
+```
+cs1-Project-Pong/
+├── src/
+│   ├── main.py        # Entry point, main loop and scene switching
+│   ├── game.py        # Paddle, Ball and Game: physics, collisions, score
+│   ├── opponent.py    # Computer opponent decision making
+│   ├── ui.py          # Drawing functions, pixel font and sprites
+│   ├── config.py      # Shared constants
+│   ├── tests.py       # Unit tests
+│   └── assets/        # PONGfont.png, Paleta.png, Pelota.png
+├── docs/              # Project documentation (see docs/README.md)
+├── data/              # Data used by the project
+├── experiments/       # Bot-vs-bot experiment scripts
+├── results/           # Experiment outputs
+├── references/        # Bibliography and external material
+├── requirements.txt
+├── LICENSE
+└── README.md
+```
+
+## Documentation
+[Rules](docs/rules.md) · [Algorithm](docs/algorithm.md) · [Design](docs/design.md) · [Testing](docs/testing.md) · [Roles](docs/roles.md) · [Changelog](docs/changelog.md)
+
+## License
+This project is licensed under the Apache License 2.0. See [LICENSE](LICENSE).
