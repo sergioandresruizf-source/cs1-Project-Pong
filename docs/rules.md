@@ -30,7 +30,7 @@ All values come from `src/config.py`.
 | `Esc` / close window | Quit |
 
 ## Match flow
-1. **Menu:** the screen shows "PONG" and "PLAY!". Pressing Enter or Space starts a match with the score at 0–0.
+1. **Menu:** the screen shows "PONG", "PLAY!" and DIFFICULTY ("easy", "normal", "hard"). Pressing Enter or Space with a selected difficulty starts a match with the score at 0–0.
 2. **Serve:** the ball waits 1 second in the center of the court. Then it is launched at the initial speed with a random angle between −25° and 25°. The first serve goes to a random side.
 3. **Rally:** the ball moves and bounces on the walls and paddles until it leaves the court.
 4. **Goal:** the player on the other side gets one point, the ball returns to the center and the next serve goes toward the player who conceded the goal.
@@ -46,7 +46,7 @@ All values come from `src/config.py`.
 ![AI WINS](img/gameover.png)
 
 ## Opponent Difficulty
-The AI paddle can play in three presets: **easy**, **normal** and **hard**. Harder presets move faster, make smaller prediction errors and react earlier. The game currently starts in easy mode. See `algorithm.md` for details.
+The AI paddle can play in three presets: **easy**, **normal** and **hard**. Harder presets move faster, make smaller prediction errors and react earlier. The game currently starts in easy mode, until you change difficulty in menu changing it with arrows. See `algorithm.md` for details.
 
 ## Ball physics
 - **Movement:** the position is updated with the real time between frames (`dt`), so the speed is the same on fast and slow computers.
