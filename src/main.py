@@ -7,7 +7,7 @@ import sys
 import pygame
 from config import WIDTH, HEIGHT, FPS, PADDLE_W, PADDLE_H, BALL_SIZE, BLACK, BLUE, RED
 from game import Game
-from opponent import SimpleBot
+from opponent import BacktrackingBot
 from ui import PixelFont, load_image, tint, draw_menu, draw_game, draw_gameover
 
 def main():
@@ -25,22 +25,30 @@ def main():
         "ball": load_image("Pelota.png", (BALL_SIZE, BALL_SIZE)),
     }
 
-    game, bot = Game(), SimpleBot()
+    game, bot = Game(), BacktrackingBot.from_preset("easy")
     scene = "menu"  # menu | game | gameover
+    DIFFICULTIES = ["easy", "normal", "hard"]
+    level = 0
 
     while True:
         dt = min(clock.tick(FPS) / 1000, 0.05)
         for e in pygame.event.get():
+            if e.type == pygame.KEYDOWN and scene == "menu":
+                if e.key in (pygame.K_LEFT, pygame.K_a):
+                    level = (level - 1) % len(DIFFICULTIES)
+                elif e.key in (pygame.K_RIGHT, pygame.K_d):
+                    level = (level + 1) % len(DIFFICULTIES)
             if e.type == pygame.QUIT or (e.type == pygame.KEYDOWN and e.key == pygame.K_ESCAPE):
                 pygame.quit(); sys.exit()
             if e.type == pygame.KEYDOWN and e.key in (pygame.K_RETURN, pygame.K_SPACE):
                 if scene in ("menu", "gameover"):
+                    bot = BacktrackingBot.from_preset(DIFFICULTIES[level])   
                     game.reset()
                     scene = "game"
 
         screen.fill(BLACK)
         if scene == "menu":
-            draw_menu(screen, big, small)
+            draw_menu(screen, big, small, DIFFICULTIES[level])
         elif scene == "game":
             keys = pygame.key.get_pressed()
             p_dir = (keys[pygame.K_s] or keys[pygame.K_DOWN]) - (keys[pygame.K_w] or keys[pygame.K_UP])
@@ -52,7 +60,6 @@ def main():
             draw_game(screen, game, big, small, sprites)
             draw_gameover(screen, game, big, small)
         pygame.display.flip()
-
 
 if __name__ == "__main__":
     main()
