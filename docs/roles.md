@@ -5,8 +5,8 @@
 |---|---|---|---|
 | Sergio Ruiz | @sergioandresruizf-source | UI Developer | `ui.py`, `src/assets/`, repository structure and documentation |
 | Juan Velasquez | @Juanchirrix | Game Logic Developer | `game.py`, `config.py` |
-| Davinson Lozano | @DavisLoz124 | AI Algorithm Developer | `opponent.py` |
-| Daniel Fajardo | @DANZKOR | Testing and Documentation | `tests.py`, `experiments/`, `results/`, technical report |
+| Davinson Lozano | @DavisLoz124 | AI Algorithm Developer | `opponent.py`, `tests.py` |
+| Daniel Fajardo | @DANZKOR | Testing and Documentation |  `experiments/`, `results/`, technical report |
 
 All members must be able to explain every module, especially the opponent algorithm, during the final demo.
 

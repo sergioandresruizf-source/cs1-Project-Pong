@@ -3,6 +3,18 @@
 All notable changes to this project are documented in this file. The newest changes are at the top. Some changes were first made on the team's shared board (Overleaf) and later moved to the repository, so their commit dates are later than the date the work was actually done.
 
 ## [Unreleased]
+### In progress
+- Unit tests (`tests.py`) and bot-vs-bot experiments.
+- Algorithm documentation (`docs/algorithm.md`).
+
+## [0.5.0] - 2026-11-30
+### Added
+- `BacktrackingBot`: trajectory simulation with wall bounces, search over 9 hit zones with pruning, and easy / normal / hard presets (#6).
+- Wireframe of the game screen in `docs/img/wireframe.png` (#10).
+- Testing plan in `docs/testing.md` and this changelog (#10).
+### Changed
+- `main.py` uses `BacktrackingBot` (easy preset) instead of `SimpleBot` (#6).
+- `.gitignore` ignores the `.vscode/` folder (#6).
 ### Added
 - Changelog of the project.
 ### In progress
@@ -28,7 +40,7 @@ All notable changes to this project are documented in this file. The newest chan
 - Renamed the `rederences/` folder to `references/` (#4).
 ### Added
 - `docs/` folder with `img/`, `checkpoint/` and `report/`, and the folders `data/`, `experiments/`, `results/` and `references/` (#3).
-- `requirements.txt`, `.gitignore` and `LICENSE` (Apache 2.0).
+- `requirements.txt` 
 ### Fixed
 - Game crash on start caused by names that did not match between `main.py` and `ui.py`.
 
@@ -45,3 +57,4 @@ All notable changes to this project are documented in this file. The newest chan
 - Ball physics: bounces on walls and paddles, goals and serve after a goal (#1).
 - Main loop with menu, game and game over screens and player controls (#1).
 - Temporary bot that follows the ball (#1).
+- Initial docs in repository `.gitignore` and `LICENSE` (Apache 2.0).
