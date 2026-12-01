@@ -19,7 +19,7 @@ BALL_SPEED_UP = 1.05        # multiplier of speed after each hit
 MAX_BOUNCE_ANGLE = math.radians(60)
 
 SERVE_DELAY = 1.0           # seconds before restart after a goal
-WIN_SCORE = 7
+WIN_SCORE = 5
 
 WHITE = (255, 255, 255)
 BLACK = (0, 0, 0)
