@@ -27,20 +27,28 @@ def main():
 
     game, bot = Game(), BacktrackingBot.from_preset("easy")
     scene = "menu"  # menu | game | gameover
+    DIFFICULTIES = ["easy", "normal", "hard"]
+    level = 0
 
     while True:
         dt = min(clock.tick(FPS) / 1000, 0.05)
         for e in pygame.event.get():
+            if e.type == pygame.KEYDOWN and scene == "menu":
+                if e.key in (pygame.K_LEFT, pygame.K_a):
+                    level = (level - 1) % len(DIFFICULTIES)
+                elif e.key in (pygame.K_RIGHT, pygame.K_d):
+                    level = (level + 1) % len(DIFFICULTIES)
             if e.type == pygame.QUIT or (e.type == pygame.KEYDOWN and e.key == pygame.K_ESCAPE):
                 pygame.quit(); sys.exit()
             if e.type == pygame.KEYDOWN and e.key in (pygame.K_RETURN, pygame.K_SPACE):
                 if scene in ("menu", "gameover"):
+                    bot = BacktrackingBot.from_preset(DIFFICULTIES[level])   
                     game.reset()
                     scene = "game"
 
         screen.fill(BLACK)
         if scene == "menu":
-            draw_menu(screen, big, small)
+            draw_menu(screen, big, small, DIFFICULTIES[level])
         elif scene == "game":
             keys = pygame.key.get_pressed()
             p_dir = (keys[pygame.K_s] or keys[pygame.K_DOWN]) - (keys[pygame.K_w] or keys[pygame.K_UP])
