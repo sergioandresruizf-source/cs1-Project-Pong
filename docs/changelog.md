@@ -17,9 +17,6 @@ All notable changes to this project are documented in this file. The newest chan
 - `.gitignore` ignores the `.vscode/` folder (#6).
 ### Added
 - Changelog of the project.
-### In progress
-- Backtracking opponent with trajectory simulation and difficulty presets (#6).
-- Testing documentation and unit tests.
 
 ## [0.4.0] - 2026-11-29
 ### Added
