@@ -19,13 +19,15 @@ All values come from `src/config.py`.
 | Speed multiplier per hit | 1.05 |
 | Maximum bounce angle | 60° |
 | Delay before each serve | 1 s |
-| Points to win | 7 |
+| Points to win | 5 |
 
 ## Controls
 | Key | Action |
 |---|---|
 | `W` / `↑` | Move up |
 | `S` / `↓` | Move down |
+| `D` / `→` | Move right (Menu difficulty) |
+| `A` / `←` | Move left (Menu difficulty) |
 | `Enter` / `Space` | Start a match from the menu, or play again after game over |
 | `Esc` / close window | Quit |
 
@@ -34,12 +36,12 @@ All values come from `src/config.py`.
 2. **Serve:** the ball waits 1 second in the center of the court. Then it is launched at the initial speed with a random angle between −25° and 25°. The first serve goes to a random side.
 3. **Rally:** the ball moves and bounces on the walls and paddles until it leaves the court.
 4. **Goal:** the player on the other side gets one point, the ball returns to the center and the next serve goes toward the player who conceded the goal.
-5. **Game over:** when a player reaches 7 points the match ends and the screen shows "YOU WIN" or "AI WINS". Pressing Enter or Space starts a new match.
+5. **Game over:** when a player reaches 5 points the match ends and the screen shows "YOU WIN" or "AI WINS". Pressing Enter or Space starts a new match.
 
 ## Scoring and win condition
 - The right player (AI) scores when the ball completely leaves the court through the left edge.
 - The left player (human) scores when the ball completely leaves the court through the right edge.
-- The first player to reach 7 points wins. There is no "win by 2" rule.
+- The first player to reach 5 points wins. There is no "win by 2" rule.
 
 
 ### Game over example screenshot
