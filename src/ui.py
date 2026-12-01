@@ -45,14 +45,14 @@ def draw_text(screen, font, text, center):
     screen.blit(img, img.get_rect(center=center))
 
 
-def draw_menu(screen, big, small):
-    """Draw the main menu scene."""
-    draw_text(screen, big, "PONG", (WIDTH // 2, 270))
-    draw_text(screen, small, "PLAY!", (WIDTH // 2, 435))
-    pygame.draw.line(screen, WHITE, (378, 482), (657, 482), 1)
-    draw_text(screen, small, "ENTER", (WIDTH // 2, 540))
-
-
+def draw_menu(screen, big, small, difficulty):
+    """Draw the main menu scene with the chosen difficulty."""
+    draw_text(screen, big, "PONG", (WIDTH // 2, 200))
+    draw_text(screen, small, "PLAY!", (WIDTH // 2, 365))
+    pygame.draw.line(screen, WHITE, (378, 412), (657, 412), 1)
+    draw_text(screen, small, "ENTER", (WIDTH // 2, 470))
+    draw_text(screen, small, "← " + difficulty + " →", (WIDTH // 2, 620))
+    
 def draw_game(screen, game, big, small, sprites):
     """Draw the court, paddles, ball and score."""
     pygame.draw.rect(screen, WHITE, (WIDTH // 2 - 2, 0, 5, HEIGHT))
