@@ -14,7 +14,7 @@ python -m unittest discover -s src -p "tests.py"
 | Ball bounces on the bottom wall | game | `vy` becomes negative at the bottom border | pending |
 | Paddle stays inside the screen | game | `y` never goes below 0 or above `HEIGHT − PADDLE_H` | pending |
 | Goal increments the score | game | the correct player gets the point when the ball leaves the court | pending |
-| Game ends at 7 points | game | `state` becomes `"gameover"` and `winner` is set | pending |
+| Game ends at 5 points | game | `state` becomes `"gameover"` and `winner` is set | pending |
 | Ball speed is capped | game | speed never exceeds `BALL_SPEED_MAX` after many hits | pending |
 
 ### 2.2 Opponent (`opponent.py`)
@@ -40,7 +40,7 @@ python -m unittest discover -s src -p "tests.py"
 | Move with W/S and with the arrows | The left paddle moves in the right direction | [ ] |
 | Hit the ball with the center and with the edge of the paddle | Straight bounce / steep bounce | [ ] |
 | Let the AI score | Point for the right player, next serve goes left | [ ] |
-| Reach 7 points | "YOU WIN" or "AI WINS" appears | [ ] |
+| Reach 5 points | "YOU WIN" or "AI WINS" appears | [ ] |
 | Press Enter on game over | New match at 0–0 | [ ] |
 | Press Esc | The game closes | [ ] |
 | Play 3 matches against each preset | Easy is winnable for a new player, hard is challenging | [ ] |
