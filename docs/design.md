@@ -123,6 +123,12 @@ The search functions simulate_flight and choose_paddle_target receive only numbe
 | Game over | Final game screen with "YOU WIN" or "AI WINS" and "ENTER" |
 ### Wireframe game
 ![Wireframe game](img/wireframe.png)
+###Wireframe menu
+![Wireframe menu](img/Wireframe-Menu.png)
+###Wireframe AI wins
+![Wireframe AI wins](img/WireframeAIWin.png)
+###Wireframe you win
+![Wireframe you win](img/WireframeYouWin.png)
 ### Menu
 ![Menu](img/menu.png)
 ### Game
