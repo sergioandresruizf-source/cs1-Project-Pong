@@ -52,7 +52,7 @@ The human player controls the **left (blue)** paddle and the computer controls t
 Main rules: the ball speeds up 5 % after every paddle hit, the bounce angle depends on where the ball hits the paddle, and after a goal the ball is served toward the player who conceded. The complete rules are in [docs/rules.md](docs/rules.md).
 
 ## The AI opponent
-The computer paddle is controlled by BacktrackingBot (src/opponent.py). Every frame in which the ball is coming toward it, the bot:
+The computer paddle is controlled by [BacktrackingBot](src/opponent.py). Every frame in which the ball is coming toward it, the bot:
 
 1. Simulates the ball flight, including wall bounces, until it reaches the right paddle (arrival time and height).
 2. Tries 9 candidate hit zones on the paddle; each zone produces a different bounce angle.
@@ -69,7 +69,7 @@ cs1-Project-Pong/
 ├── src/
 │   ├── main.py        # Entry point, main loop and scene switching
 │   ├── game.py        # Paddle, Ball and Game: physics, collisions, score
-│   ├── opponent.py    # # BacktrackingBot (AI) and SimpleBot (reference)
+│   ├── opponent.py    # BacktrackingBot (AI) and SimpleBot (reference)
 │   ├── ui.py          # Drawing functions, pixel font and sprites
 │   ├── config.py      # Shared constants
 │   ├── tests.py       # Unit tests

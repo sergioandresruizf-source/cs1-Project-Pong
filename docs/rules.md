@@ -45,6 +45,9 @@ All values come from `src/config.py`.
 ### Game over example screenshot
 ![AI WINS](img/gameover.png)
 
+## Opponent Difficulty
+The AI paddle can play in three presets: **easy**, **normal** and **hard**. Harder presets move faster, make smaller prediction errors and react earlier. The game currently starts in easy mode. See `algorithm.md` for details.
+
 ## Ball physics
 - **Movement:** the position is updated with the real time between frames (`dt`), so the speed is the same on fast and slow computers.
 - **Wall bounce:** when the ball touches the top or bottom wall, its vertical velocity changes sign and the ball is placed back inside the court.
