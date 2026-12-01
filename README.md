@@ -40,12 +40,14 @@ python src/main.py
 ```
 
 ## How to play
-The human player controls the **left (blue)** paddle and the computer controls the **right (red)** paddle. The first player to reach **7 points** wins.
+The human player controls the **left (blue)** paddle and the computer controls the **right (red)** paddle. The first player to reach **5 points** wins.
 
 | Key | Action |
 |---|---|
 | `W` / `↑` | Move paddle up |
 | `S` / `↓` | Move paddle down |
+| `D` / `→` | Difficulty menu right |
+| `A` / `←` | Difficulty menu left |
 | `Enter` / `Space` | Start a match (menu) or play again (game over) |
 | `Esc` | Quit |
 
