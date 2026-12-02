@@ -45,14 +45,27 @@ def draw_text(screen, font, text, center):
     screen.blit(img, img.get_rect(center=center))
 
 
-def draw_menu(screen, big, small, difficulty):
-    """Draw the main menu scene with the chosen difficulty."""
+def draw_options(screen, small, options, selected, first_y, step=75):
+    """Draw a vertical list of options; the selected one is underlined."""
+    for i, text in enumerate(options):
+        y = first_y + i * step
+        draw_text(screen, small, text, (WIDTH // 2, y))
+        if i == selected:
+            half = len(text) * small.width // 2
+            pygame.draw.line(screen, WHITE, (WIDTH // 2 - half, y + 34),
+                             (WIDTH // 2 + half, y + 34), 2)
+
+
+def draw_menu(screen, big, small, options, selected, hint):
+    """Draw the main menu: title, options (PLAY! or CONTINUE / NEW GAME) and a hint line.
+
+    hint is the text of the bottom line (the difficulty selector, or the
+    score and difficulty of the saved match)."""
     draw_text(screen, big, "PONG", (WIDTH // 2, 200))
-    draw_text(screen, small, "PLAY!", (WIDTH // 2, 365))
-    pygame.draw.line(screen, WHITE, (378, 412), (657, 412), 1)
-    draw_text(screen, small, "ENTER", (WIDTH // 2, 470))
-    draw_text(screen, small, "← " + difficulty + " →", (WIDTH // 2, 620))
-    
+    draw_options(screen, small, options, selected, 365)
+    draw_text(screen, small, "ENTER", (WIDTH // 2, 540))
+    draw_text(screen, small, hint, (WIDTH // 2, 650))
+
 def draw_game(screen, game, big, small, sprites):
     """Draw the court, paddles, ball and score."""
     pygame.draw.rect(screen, WHITE, (WIDTH // 2 - 2, 0, 5, HEIGHT))
@@ -70,6 +83,13 @@ def draw_gameover(screen, game, big, small):
     draw_text(screen, big, msg, (WIDTH // 2, 300))
     draw_text(screen, small, "ENTER", (WIDTH // 2, 450))
 
+def draw_pause(screen, big, small, options, selected):
+    """Draw the pause menu over the (already drawn) game screen."""
+    overlay = pygame.Surface((WIDTH, HEIGHT), pygame.SRCALPHA)
+    overlay.fill((0, 0, 0, 170))
+    screen.blit(overlay, (0, 0))
+    draw_text(screen, big, "PAUSED", (WIDTH // 2, 250))
+    draw_options(screen, small, options, selected, 420)
 
 class PixelFont:
     """Render text using a spritesheet image as the font."""
