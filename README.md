@@ -48,11 +48,12 @@ The human player controls the **left (blue)** paddle and the computer controls t
 | `S` / `↓` | Move paddle down |
 | `D` / `→` | Difficulty menu right |
 | `A` / `←` | Difficulty menu left |
+| `M` | Go to menu after win or lose, this appear in gameover screen |
 | `W` / `S` (menu, pause) | Change the selected option |
 | `Enter` / `Space` | Confirm the option (menu, pause) or play again (game over) |
 | `Esc` / `P` | Pause or resume during a match |
 | `Esc` | Quit (main menu) |
-| `M` / `Esc` | Back to the menu (game over) |
+
 
 ### Pause and saved matches
 Press `Esc` or `P` during a match to pause. **RESUME** continues the match and **MENU** saves it to `data/savegame.json` and goes back to the main menu without closing the game. Closing the window during a match also saves it. The next time, the menu shows **CONTINUE** (with the score and difficulty of the saved match) and **NEW GAME**. A finished match is not saved. See [data/README.md](data/README.md) for the file format.

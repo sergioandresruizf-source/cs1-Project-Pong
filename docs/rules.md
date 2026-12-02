@@ -30,7 +30,7 @@ All values come from `src/config.py`.
 | `A` / `←` | Move left (Menu difficulty) |
 | `M` | Back to the menu (game over) |
 | `Enter` / `Space` | Start a match from the menu, or play again after game over |
-| `Esc` / close window | Quit |
+| `Esc` / Pause game | Quit |
 
 ## Match flow
 1. **Menu:** the screen shows "PONG", "PLAY!" and DIFFICULTY ("easy", "normal", "hard"). Pressing Enter or Space with a selected difficulty starts a match with the score at 0–0.

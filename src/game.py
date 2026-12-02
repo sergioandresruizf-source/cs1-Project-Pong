@@ -76,7 +76,7 @@ class Game:
         self.serve_dir = random.choice([-1, 1])
         self.ball.reset()
 
-        # Save and load
+    # Save and load
     def to_dict(self):
         """Return the match state as a dict of plain numbers and strings (JSON friendly)."""
         b = self.ball

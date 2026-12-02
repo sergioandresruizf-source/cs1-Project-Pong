@@ -2,7 +2,7 @@
 
 ## 1. How to run the tests
 ```bash
-python -m unittest discover -s src -p "tests.py"
+python -m unittest discover -s src -p "tests*.py"
 ```
 
 ## 2. Unit tests
@@ -43,8 +43,11 @@ python -m unittest discover -s src -p "tests.py"
 | Reach 5 points | "YOU WIN" or "AI WINS" appears | [ ] |
 | Press Enter on game over | New match at 0–0 | pass |
 | Press M on game over | Menu appears with the last difficulty | [ ] |
-| Press Esc | The game closes | [ ] |
+| Press Esc | The game pauses | [ ] |
 | Play 3 matches against each preset | Easy is winnable for a new player, hard is challenging | [ ] |
+| Press Esc or P during a match | "PAUSED" appears and the ball stops | [ ] |
+| Choose MENU in the pause, then CONTINUE | The match resumes with the same score and difficulty | [ ] |
+| Finish a match, go to the menu | CONTINUE is not shown | [ ] |
 
 ## 4. Bot vs bot
 Script: `experiments/bot_vs_bot.py`. Results: `results/`.

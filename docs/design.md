@@ -84,17 +84,16 @@ classDiagram
 
 ```
  scene:  [menu] --Enter--> [game] ------> [gameover] --Enter--> [game]
-                                                    |
-                                                    L--M--> [menu]
- state:  serving --1 s--> playing --goal--> serving ...
-                           |
-                          score = 5 --> gameover
+                            ^  |                    |
+                    Esc/P   |  | Esc/P              L--M/Esc--> [menu]
+                            |  v
+                          [pause] --MENU (saves)--> [menu]
 ```
 
 ## 4. Main loop
 Each frame `main.py`:
 1. Measures `dt` (time since the last frame, limited to 0.05 s).
-2. Reads events (Esc / close window to quit, Enter / Space to start).
+2. Reads events (Esc / pause game, Enter / Space to start).
 3. Reads the keyboard for the human paddle and asks the opponent for its direction with `bot.decide(game)`.
 4. Calls `game.update(dt, player_direction, bot_direction)`.
 5. Draws the current scene with the functions in `ui.py`.
@@ -120,9 +119,10 @@ The search functions simulate_flight and choose_paddle_target receive only numbe
 ## 6. User interface
 | Scene | Contents |
 |---|---|
-| Menu | "PONG" title, "PLAY!", "ENTER" and difficulty selector with arrows |
+| Menu | "PONG", "PLAY!" (or "CONTINUE" / "NEW GAME" when there is a save), "ENTER" and difficulty selector. |
 | Game | Center line, blue paddle (left), red paddle (right), ball, score of each player and "AI" label |
 | Game over | Final game screen with "YOU WIN" or "AI WINS", "ENTER" and "M: MENU"|
+| Pause | Dimmed game screen, "PAUSED", "RESUME" and "MENU" (selected one underlined) |
 ### Wireframe game
 ![Wireframe game](img/wireframe.png)
 ### Wireframe menu
