@@ -21,7 +21,6 @@ Final delivery.
 - Rules, design and testing docs updated for the pause menu and saved matches.
 ### Fixed
 - `Paddle.move` docstring had up and down reversed.
-- `.gitignore` ignores `data/savegame.json`.
 
 ## [0.5.0] - 2026-11-30
 ### Added

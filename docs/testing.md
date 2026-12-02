@@ -86,7 +86,7 @@ Run: `python experiments/bot_vs_bot.py` (about 30 s). Raw data: `results/bot_vs_
 
 ## 5. Human vs bot
 | Player | Preset | Matches | Player wins | AI wins | Observations |
-|---|---|---|---|---|---|---|
+|---|---|---|---|---|---|
 | Sergio Ruiz | easy | 3 | 3 | 0 |  Bot is slow for move the paddle |
 | Sergio Ruiz | normal | 3 | 2 | 1 | Has more expected moves for returns the ball |
 | Sergio Ruiz | hard | 3 | 0 | 3 | It is really difficult to score against it |
