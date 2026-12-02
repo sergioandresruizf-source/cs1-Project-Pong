@@ -4,7 +4,7 @@
 | Member | GitHub | Role | Owns |
 |---|---|---|---|
 | Sergio Ruiz | @sergioandresruizf-source | UI Developer | `ui.py`, `src/assets/`, repository structure and documentation |
-| Juan Velasquez | @Juanchirrix | Game Logic Developer | `game.py`, `config.py` |
+| Juan Velasquez | @Juanchirrix | Game Logic Developer | `game.py`, `config.py`, save data |
 | Davinson Lozano | @DavisLoz124 | AI Algorithm Developer | `opponent.py`, `tests.py` |
 | Daniel Fajardo | @DANZKOR | Testing and Documentation |  `experiments/`, `results/`, technical report |
 
