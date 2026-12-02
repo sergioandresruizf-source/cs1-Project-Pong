@@ -51,15 +51,15 @@ Files: `src/tests.py` (opponent, 21 tests), `src/tests_game.py` (game logic, 7 t
 | Move with W/S and with the arrows | The left paddle moves in the right direction | pass |
 | Hit the ball with the center and with the edge of the paddle | Straight bounce / steep bounce | pass |
 | Let the AI score | Point for the right player, next serve goes left | pass |
-| Reach 5 points | "YOU WIN" or "AI WINS" appears | [ ] |
+| Reach 5 points | "YOU WIN" or "AI WINS" appears | pass |
 | Press Enter on game over | New match at 0–0 | pass |
-| Press M on game over | Menu appears with the last difficulty | [ ] |
-| Press Esc in the main menu | The game closes | [ ] |
-| Press Esc | The game pauses | [ ] |
-| Play 3 matches against each preset | Easy is winnable for a new player, hard is challenging | [ ] |
-| Press Esc or P during a match | "PAUSED" appears and the ball stops | [ ] |
-| Choose MENU in the pause, then CONTINUE | The match resumes with the same score and difficulty | [ ] |
-| Finish a match, go to the menu | CONTINUE is not shown | [ ] |
+| Press M on game over | Menu appears with the last difficulty | pass |
+| Press Esc in the main menu | The game closes | pass |
+| Press Esc | The game pauses | pass |
+| Play 3 matches against each preset | Easy is winnable for a new player, hard is challenging | pass |
+| Press Esc or P during a match | "PAUSED" appears and the ball stops | pass |
+| Choose MENU in the pause, then CONTINUE | The match resumes with the same score and difficulty | pass |
+| Finish a match, go to the menu | CONTINUE is not shown | pass |
 
 ## 4. Bot vs bot
 Script: `experiments/bot_vs_bot.py`. Results: `results/`.
@@ -86,7 +86,7 @@ Run: `python experiments/bot_vs_bot.py` (about 30 s). Raw data: `results/bot_vs_
 
 ## 5. Human vs bot
 | Player | Preset | Matches | Player wins | AI wins | Observations |
-|---|---|---|---|---|---|---|
+|---|---|---|---|---|---|
 | Sergio Ruiz | easy | 3 | 3 | 0 |  Bot is slow for move the paddle |
 | Sergio Ruiz | normal | 3 | 2 | 1 | Has more expected moves for returns the ball |
 | Sergio Ruiz | hard | 3 | 0 | 3 | It is really difficult to score against it |
