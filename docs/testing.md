@@ -36,12 +36,13 @@ python -m unittest discover -s src -p "tests.py"
 ## 3. Manual tests
 | Scenario | Expected result | Result |
 |---|---|---|
-| Start from the menu with Enter and with Space | A match starts at 0–0 | [pass / fail] |
-| Move with W/S and with the arrows | The left paddle moves in the right direction | [ ] |
-| Hit the ball with the center and with the edge of the paddle | Straight bounce / steep bounce | [ ] |
-| Let the AI score | Point for the right player, next serve goes left | [ ] |
+| Start from the menu with Enter and with Space | A match starts at 0–0 | pass |
+| Move with W/S and with the arrows | The left paddle moves in the right direction | pass |
+| Hit the ball with the center and with the edge of the paddle | Straight bounce / steep bounce | pass |
+| Let the AI score | Point for the right player, next serve goes left | pass |
 | Reach 5 points | "YOU WIN" or "AI WINS" appears | [ ] |
-| Press Enter on game over | New match at 0–0 | [ ] |
+| Press Enter on game over | New match at 0–0 | pass |
+| Press M on game over | Menu appears with the last difficulty | [ ] |
 | Press Esc | The game closes | [ ] |
 | Play 3 matches against each preset | Easy is winnable for a new player, hard is challenging | [ ] |
 
@@ -64,4 +65,6 @@ Each matchup plays 20 matches with a fixed random seed, without opening a window
 ## 5. Human vs bot
 | Player | Preset | Matches | Player wins | AI wins | Final scores | Observations |
 |---|---|---|---|---|---|---|
-| [Name] | [easy / normal / hard] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| Sergio Ruiz | easy | 3 | 3 | 0 | 5-0, 5-0, 5-1 | Bot is slow for move the paddle |
+| Sergio Ruiz | normal | 3 | 
+| Sergio Ruiz | hard | 3 |

@@ -84,6 +84,8 @@ classDiagram
 
 ```
  scene:  [menu] --Enter--> [game] ------> [gameover] --Enter--> [game]
+                                                    |
+                                                    L--M--> [menu]
  state:  serving --1 s--> playing --goal--> serving ...
                            |
                           score = 5 --> gameover
@@ -120,7 +122,7 @@ The search functions simulate_flight and choose_paddle_target receive only numbe
 |---|---|
 | Menu | "PONG" title, "PLAY!", "ENTER" and difficulty selector with arrows |
 | Game | Center line, blue paddle (left), red paddle (right), ball, score of each player and "AI" label |
-| Game over | Final game screen with "YOU WIN" or "AI WINS" and "ENTER"|
+| Game over | Final game screen with "YOU WIN" or "AI WINS", "ENTER" and "M: MENU"|
 ### Wireframe game
 ![Wireframe game](img/wireframe.png)
 ### Wireframe menu

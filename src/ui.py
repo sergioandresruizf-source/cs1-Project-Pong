@@ -69,6 +69,7 @@ def draw_gameover(screen, game, big, small):
     msg = "YOU WIN" if game.winner == "left" else "AI WINS"
     draw_text(screen, big, msg, (WIDTH // 2, 300))
     draw_text(screen, small, "ENTER", (WIDTH // 2, 450))
+    draw_text(screen, small, "M: MENU", (WIDTH // 2, 540))
 
 
 class PixelFont:

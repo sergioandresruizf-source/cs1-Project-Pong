@@ -48,6 +48,7 @@ The human player controls the **left (blue)** paddle and the computer controls t
 | `S` / `↓` | Move paddle down |
 | `D` / `→` | Difficulty menu right |
 | `A` / `←` | Difficulty menu left |
+| `M` | Back to the menu (game over) |
 | `Enter` / `Space` | Start a match (menu) or play again (game over) |
 | `Esc` | Quit |
 

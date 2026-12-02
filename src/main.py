@@ -40,6 +40,8 @@ def main():
                     level = (level + 1) % len(DIFFICULTIES)
             if e.type == pygame.QUIT or (e.type == pygame.KEYDOWN and e.key == pygame.K_ESCAPE):
                 pygame.quit(); sys.exit()
+            if e.type == pygame.KEYDOWN and e.key == pygame.K_m and scene == "gameover":
+                scene = "menu"
             if e.type == pygame.KEYDOWN and e.key in (pygame.K_RETURN, pygame.K_SPACE):
                 if scene in ("menu", "gameover"):
                     bot = BacktrackingBot.from_preset(DIFFICULTIES[level])   
