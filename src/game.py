@@ -76,6 +76,62 @@ class Game:
         self.serve_dir = random.choice([-1, 1])
         self.ball.reset()
 
+        # Save and load
+    def to_dict(self):
+        """Return the match state as a dict of plain numbers and strings (JSON friendly)."""
+        b = self.ball
+        return {
+            "score": dict(self.score),
+            "state": self.state,
+            "serve_timer": max(0.0, self.serve_timer),
+            "serve_dir": self.serve_dir,
+            "left_y": self.left.y,
+            "right_y": self.right.y,
+            "ball": {"x": b.x, "y": b.y, "vx": b.vx, "vy": b.vy, "speed": b.speed},
+        }
+
+    def load_dict(self, data):
+        """Restore a match saved with to_dict().
+
+        Only matches in progress (serving or playing) can be restored. Raises
+        KeyError, TypeError or ValueError when the data is missing or not valid;
+        in that case the game is left untouched."""
+        score = {"left": int(data["score"]["left"]),
+                 "right": int(data["score"]["right"])}
+        if any(not 0 <= pts < WIN_SCORE for pts in score.values()):
+            raise ValueError("score out of range")
+        state = data["state"]
+        if state not in ("serving", "playing"):
+            raise ValueError("this state cannot be resumed")
+        serve_dir = int(data["serve_dir"])
+        if serve_dir not in (-1, 1):
+            raise ValueError("serve_dir must be -1 or 1")
+        ball = data["ball"]
+        serve_timer, left_y, right_y, bx, by, vx, vy, speed = (
+            float(v) for v in (data["serve_timer"], data["left_y"], data["right_y"],
+                               ball["x"], ball["y"], ball["vx"], ball["vy"], ball["speed"]))
+        if not all(math.isfinite(v) for v in
+                   (serve_timer, left_y, right_y, bx, by, vx, vy, speed)):
+            raise ValueError("numbers must be finite")
+        if math.hypot(vx, vy) > BALL_SPEED_MAX + 1:
+            raise ValueError("ball too fast")
+        if state == "playing" and math.hypot(vx, vy) == 0:
+            raise ValueError("a ball in play must be moving")
+
+        # everything is valid: apply it
+        self.score = score
+        self.state = state
+        self.winner = None
+        self.serve_dir = serve_dir
+        self.serve_timer = max(0.0, min(SERVE_DELAY, serve_timer))
+        self.left.y = max(0.0, min(HEIGHT - PADDLE_H, left_y))
+        self.right.y = max(0.0, min(HEIGHT - PADDLE_H, right_y))
+        b = self.ball
+        b.x = max(0.0, min(WIDTH - b.size, bx))
+        b.y = max(0.0, min(HEIGHT - b.size, by))
+        b.vx, b.vy = vx, vy
+        b.speed = max(BALL_SPEED_INIT, min(BALL_SPEED_MAX, speed))
+
     # Physics
     def update(self, dt, left_dir, right_dir):
         if self.state == "gameover":

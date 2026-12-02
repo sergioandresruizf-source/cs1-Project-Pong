@@ -48,9 +48,14 @@ The human player controls the **left (blue)** paddle and the computer controls t
 | `S` / `↓` | Move paddle down |
 | `D` / `→` | Difficulty menu right |
 | `A` / `←` | Difficulty menu left |
-| `M` | Back to the menu (game over) |
-| `Enter` / `Space` | Start a match (menu) or play again (game over) |
-| `Esc` | Quit |
+| `W` / `S` (menu, pause) | Change the selected option |
+| `Enter` / `Space` | Confirm the option (menu, pause) or play again (game over) |
+| `Esc` / `P` | Pause or resume during a match |
+| `Esc` | Quit (main menu) |
+| `M` / `Esc` | Back to the menu (game over) |
+
+### Pause and saved matches
+Press `Esc` or `P` during a match to pause. **RESUME** continues the match and **MENU** saves it to `data/savegame.json` and goes back to the main menu without closing the game. Closing the window during a match also saves it. The next time, the menu shows **CONTINUE** (with the score and difficulty of the saved match) and **NEW GAME**. A finished match is not saved. See [data/README.md](data/README.md) for the file format.
 
 Main rules: the ball speeds up 5 % after every paddle hit, the bounce angle depends on where the ball hits the paddle, and after a goal the ball is served toward the player who conceded. The complete rules are in [docs/rules.md](docs/rules.md).
 
@@ -74,11 +79,13 @@ cs1-Project-Pong/
 │   ├── game.py        # Paddle, Ball and Game: physics, collisions, score
 │   ├── opponent.py    # BacktrackingBot (AI) and SimpleBot (reference)
 │   ├── ui.py          # Drawing functions, pixel font and sprites
+│   ├── savegame.py    # Save / load the match in progress (data/savegame.json)
 │   ├── config.py      # Shared constants
 │   ├── tests.py       # Unit tests
+│   ├── tests_savegame.py  # Unit tests of saving and loading
 │   └── assets/        # PONGfont.png, Paleta.png, Pelota.png
 ├── docs/              # Project documentation (see docs/README.md)
-├── data/              # Data used by the project
+├── data/              # Saved match (savegame.json) and data files, see data/README.md
 ├── experiments/       # Bot-vs-bot experiment scripts
 ├── results/           # Experiment outputs
 ├── references/        # Bibliography and external material
