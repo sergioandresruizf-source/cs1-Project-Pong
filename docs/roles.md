@@ -4,9 +4,9 @@
 | Member | GitHub | Role | Owns |
 |---|---|---|---|
 | Sergio Ruiz | @sergioandresruizf-source | UI Developer | `ui.py`, `src/assets/`, repository structure and documentation |
-| Juan Velasquez | @Juanchirrix | Game Logic Developer | `game.py`, `config.py` |
+| Juan Velasquez | @Juanchirrix | Game Logic Developer | `game.py`, `config.py`, `savegame.py` |
 | Davinson Lozano | @DavisLoz124 | AI Algorithm Developer | `opponent.py`, `tests.py` |
-| Daniel Fajardo | @DANZKOR | Testing and Documentation |  `experiments/`, `results/`, technical report |
+| Daniel Fajardo | @DANZKOR | Testing and Documentation | `experiments/`, `results/`, technical report |
 
 All members must be able to explain every module, especially the opponent algorithm, during the final demo.
 
@@ -19,6 +19,7 @@ All members must be able to explain every module, especially the opponent algori
 ### Juan Velasquez — Game Logic Developer
 - Game constants, ball physics, wall and paddle bounces.
 - Goals, score and serve after each goal.
+- Pause menu and saved matches (`savegame.py`, `Game.to_dict` / `load_dict`).
 
 ### Davinson Lozano — AI Algorithm Developer
 - Trajectory prediction and backtracking opponent.

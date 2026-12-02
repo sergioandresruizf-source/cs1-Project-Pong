@@ -39,6 +39,13 @@ pip install -r requirements.txt
 python src/main.py
 ```
 
+## Tests and experiments
+```bash
+python -m unittest discover -s src -p "tests*.py"   # 33 unit tests
+python experiments/bot_vs_bot.py                      # AI presets vs a ball-follower (~30 s)
+```
+Results are in [docs/testing.md](docs/testing.md) and `results/bot_vs_bot.csv`.
+
 ## How to play
 The human player controls the **left (blue)** paddle and the computer controls the **right (red)** paddle. The first player to reach **5 points** wins.
 
@@ -48,12 +55,11 @@ The human player controls the **left (blue)** paddle and the computer controls t
 | `S` / `↓` | Move paddle down |
 | `D` / `→` | Difficulty menu right |
 | `A` / `←` | Difficulty menu left |
-| `M` | Go to menu after win or lose, this appear in gameover screen |
 | `W` / `S` (menu, pause) | Change the selected option |
 | `Enter` / `Space` | Confirm the option (menu, pause) or play again (game over) |
 | `Esc` / `P` | Pause or resume during a match |
+| `M` / `Esc` | Back to the menu (game over screen) |
 | `Esc` | Quit (main menu) |
-
 
 ### Pause and saved matches
 Press `Esc` or `P` during a match to pause. **RESUME** continues the match and **MENU** saves it to `data/savegame.json` and goes back to the main menu without closing the game. Closing the window during a match also saves it. The next time, the menu shows **CONTINUE** (with the score and difficulty of the saved match) and **NEW GAME**. A finished match is not saved. See [data/README.md](data/README.md) for the file format.
@@ -68,7 +74,7 @@ The computer paddle is controlled by [BacktrackingBot](src/opponent.py). Every f
 3. Discards a candidate if the paddle would leave the court or cannot arrive before the ball.
 4. Simulates the return flight of the remaining candidates and keeps the one that is hardest for the human to reach.
 
-The difficulty is controlled by three presets that change the paddle speed, the prediction error and how late the bot starts to react. The game currently starts in easy mode. The original SimpleBot, which only follows the ball, is kept as a reference for bot-vs-bot tests.
+The difficulty is controlled by three presets that change the paddle speed, the prediction error and how late the bot starts to react. The player chooses the preset in the menu with ←/→ (easy by default). The original SimpleBot, which only follows the ball, is kept as a reference for bot-vs-bot tests.
 
 The pseudocode and complexity analysis are in [docs/algorithm.md](docs/algorithm.md).
 
@@ -82,13 +88,14 @@ cs1-Project-Pong/
 │   ├── ui.py          # Drawing functions, pixel font and sprites
 │   ├── savegame.py    # Save / load the match in progress (data/savegame.json)
 │   ├── config.py      # Shared constants
-│   ├── tests.py       # Unit tests
+│   ├── tests.py       # Unit tests of the opponent
+│   ├── tests_game.py  # Unit tests of the game logic
 │   ├── tests_savegame.py  # Unit tests of saving and loading
 │   └── assets/        # PONGfont.png, Paleta.png, Pelota.png
 ├── docs/              # Project documentation (see docs/README.md)
 ├── data/              # Saved match (savegame.json) and data files, see data/README.md
-├── experiments/       # Bot-vs-bot experiment scripts
-├── results/           # Experiment outputs
+├── experiments/       # bot_vs_bot.py: AI presets against a ball-follower
+├── results/           # bot_vs_bot.csv: output of the experiment
 ├── references/        # Bibliography and external material
 ├── requirements.txt
 ├── LICENSE

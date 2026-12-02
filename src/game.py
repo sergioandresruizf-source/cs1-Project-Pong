@@ -19,7 +19,7 @@ class Paddle:
         self.w, self.h = PADDLE_W, PADDLE_H
 
     def move(self, direction, dt):
-        """-1 down, 0 stop, 1 up"""
+        """-1 up, 0 stop, 1 down (y grows downwards on the screen)"""
         self.y += direction * PADDLE_SPEED * dt
         self.y = max(0, min(HEIGHT - self.h, self.y))
 

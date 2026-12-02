@@ -2,16 +2,25 @@
 
 All notable changes to this project are documented in this file. The newest changes are at the top. Some changes were first made on the team's shared board (Overleaf) and later moved to the repository, so their commit dates are later than the date the work was actually done.
 
-## [Unreleased]
-### In progress
-- Unit tests (`tests.py`) and bot-vs-bot experiments.
-- Algorithm documentation (`docs/algorithm.md`).
+## [1.0.0] - 2026-12-02
+Final delivery.
 ### Added
+- Return to the menu with `M` (or `Esc`) from the game over screen.
+- Unit tests for the opponent (`tests.py`, #19), the game logic (`tests_game.py`) and saving (`tests_savegame.py`): 33 tests.
+- Bot-vs-bot experiment `experiments/bot_vs_bot.py` and its results in `results/bot_vs_bot.csv` and `docs/testing.md`.
+- Algorithm documentation with pseudocode and complexity (`docs/algorithm.md`).
+- References list (`references/README.md`).
 - Pause menu (`Esc` / `P`) with RESUME and MENU: the player can leave a match without closing the game.
 - Saved matches: `src/savegame.py` writes `data/savegame.json`; the main menu offers CONTINUE and NEW GAME.
 - `Game.to_dict()` and `Game.load_dict()` to export and restore a match (with validation).
 - `src/tests_savegame.py` and `data/README.md` (format of the save file).
 ### Changed
+- Winning score lowered from 7 to 5 points (#18).
+- `draw_menu` receives the list of options; `Esc` no longer quits during a match.
+- `.gitignore` ignores `data/savegame.json`.
+- Rules, design and testing docs updated for the pause menu and saved matches.
+### Fixed
+- `Paddle.move` docstring had up and down reversed.
 - `draw_menu` receives the list of options; `Esc` no longer quits during a match.
 - `.gitignore` ignores `data/savegame.json`.
 
