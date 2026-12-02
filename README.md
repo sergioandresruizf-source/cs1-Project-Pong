@@ -105,5 +105,7 @@ cs1-Project-Pong/
 ## Documentation
 [Rules](docs/rules.md) · [Algorithm](docs/algorithm.md) · [Design](docs/design.md) · [Testing](docs/testing.md) · [Roles](docs/roles.md) · [Changelog](docs/changelog.md)
 
+**Final deliverables** ([docs/report/](docs/report/)): IEEE paper, technical report, poster and slides. Week 8 checkpoint: [docs/checkpoint/](docs/checkpoint/).
+
 ## License
 This project is licensed under the Apache License 2.0. See [LICENSE](LICENSE).
