@@ -1,0 +1,7 @@
+left_player,right_preset,left_wins,right_wins,left_points,right_points,avg_rally_hits
+Perfect,easy,20,0,100,2,6.41
+Perfect,normal,20,0,100,22,13.57
+Perfect,hard,4,16,47,89,25.5
+Average,easy,20,0,100,33,4.48
+Average,normal,6,14,59,91,10.27
+Average,hard,0,20,8,100,15.5
