@@ -218,3 +218,7 @@ __marimo__/
 .streamlit/secrets.toml
 
 .vscode/
+
+# Saved match of each player (see data/README.md)
+data/savegame.json
+data/savegame.json.tmp
