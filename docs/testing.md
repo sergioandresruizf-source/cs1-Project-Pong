@@ -55,6 +55,7 @@ Files: `src/tests.py` (opponent, 21 tests), `src/tests_game.py` (game logic, 7 t
 | Press Enter on game over | New match at 0–0 | pass |
 | Press M on game over | Menu appears with the last difficulty | [ ] |
 | Press Esc in the main menu | The game closes | [ ] |
+| Press Esc | The game pauses | [ ] |
 | Play 3 matches against each preset | Easy is winnable for a new player, hard is challenging | [ ] |
 | Press Esc or P during a match | "PAUSED" appears and the ball stops | [ ] |
 | Choose MENU in the pause, then CONTINUE | The match resumes with the same score and difficulty | [ ] |
