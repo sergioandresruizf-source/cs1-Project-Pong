@@ -108,7 +108,7 @@ def main():
                         scene = "menu"
 
             elif scene == "gameover":
-                if e.key == pygame.K_ESCAPE:
+                if e.key in (pygame.K_ESCAPE, pygame.K_m):
                     scene, menu_sel = "menu", 0
                 elif confirm:
                     bot = BacktrackingBot.from_preset(match_diff)

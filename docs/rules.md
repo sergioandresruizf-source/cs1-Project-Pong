@@ -28,6 +28,7 @@ All values come from `src/config.py`.
 | `S` / `↓` | Move down |
 | `D` / `→` | Move right (Menu difficulty) |
 | `A` / `←` | Move left (Menu difficulty) |
+| `M` | Back to the menu (game over) |
 | `Enter` / `Space` | Start a match from the menu, or play again after game over |
 | `Esc` / close window | Quit |
 
