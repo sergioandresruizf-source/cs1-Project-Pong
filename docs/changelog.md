@@ -6,6 +6,14 @@ All notable changes to this project are documented in this file. The newest chan
 ### In progress
 - Unit tests (`tests.py`) and bot-vs-bot experiments.
 - Algorithm documentation (`docs/algorithm.md`).
+### Added
+- Pause menu (`Esc` / `P`) with RESUME and MENU: the player can leave a match without closing the game.
+- Saved matches: `src/savegame.py` writes `data/savegame.json`; the main menu offers CONTINUE and NEW GAME.
+- `Game.to_dict()` and `Game.load_dict()` to export and restore a match (with validation).
+- `src/tests_savegame.py` and `data/README.md` (format of the save file).
+### Changed
+- `draw_menu` receives the list of options; `Esc` no longer quits during a match.
+- `.gitignore` ignores `data/savegame.json`.
 
 ## [0.5.0] - 2026-11-30
 ### Added
