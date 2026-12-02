@@ -28,15 +28,19 @@ All values come from `src/config.py`.
 | `S` / `↓` | Move down |
 | `D` / `→` | Move right (Menu difficulty) |
 | `A` / `←` | Move left (Menu difficulty) |
-| `Enter` / `Space` | Start a match from the menu, or play again after game over |
-| `Esc` / close window | Quit |
+| `W` / `S`, `↑` / `↓` (menu, pause) | Change the selected option |
+| `Enter` / `Space` | Confirm the option (menu, pause), or play again after game over |
+| `Esc` / `P` | Pause or resume during a match |
+| `M` / `Esc` | Back to the menu (game over) |
+| `Esc` (main menu) / close window | Quit (closing the window during a match saves it) |
 
 ## Match flow
-1. **Menu:** the screen shows "PONG", "PLAY!" and DIFFICULTY ("easy", "normal", "hard"). Pressing Enter or Space with a selected difficulty starts a match with the score at 0–0.
+1. **Menu:** the screen shows "PONG", "PLAY!" and the difficulty ("easy", "normal", "hard"), chosen with ←/→. Pressing Enter or Space starts a match with the score at 0–0. If there is a saved match, the menu shows **CONTINUE** (with its score and difficulty) and **NEW GAME** instead of "PLAY!".
 2. **Serve:** the ball waits 1 second in the center of the court. Then it is launched at the initial speed with a random angle between −25° and 25°. The first serve goes to a random side.
 3. **Rally:** the ball moves and bounces on the walls and paddles until it leaves the court.
 4. **Goal:** the player on the other side gets one point, the ball returns to the center and the next serve goes toward the player who conceded the goal.
-5. **Game over:** when a player reaches 5 points the match ends and the screen shows "YOU WIN" or "AI WINS". Pressing Enter or Space starts a new match.
+5. **Pause:** `Esc` or `P` pauses the match. **RESUME** continues it; **MENU** saves it to `data/savegame.json` and returns to the menu.
+6. **Game over:** when a player reaches 5 points the match ends and the screen shows "YOU WIN" or "AI WINS". Enter or Space starts a new match with the same difficulty; `M` or `Esc` returns to the menu. A finished match is never saved.
 
 ## Scoring and win condition
 - The right player (AI) scores when the ball completely leaves the court through the left edge.
@@ -48,7 +52,7 @@ All values come from `src/config.py`.
 ![AI WINS](img/gameover.png)
 
 ## Opponent Difficulty
-The AI paddle can play in three presets: **easy**, **normal** and **hard**. Harder presets move faster, make smaller prediction errors and react earlier. The game currently starts in easy mode, until you change difficulty in menu changing it with arrows. See `algorithm.md` for details.
+The AI paddle can play in three presets: **easy**, **normal** and **hard**. Harder presets move faster, make smaller prediction errors and react earlier. The menu starts on easy; the player changes it with ←/→ before pressing Enter. See `algorithm.md` for details.
 
 ## Ball physics
 - **Movement:** the position is updated with the real time between frames (`dt`), so the speed is the same on fast and slow computers.
