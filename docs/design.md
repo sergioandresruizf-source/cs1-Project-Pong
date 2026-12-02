@@ -152,5 +152,9 @@ The search functions simulate_flight and choose_paddle_target receive only numbe
 ![Menu](img/menu.png)
 ### Game
 ![Game](img/game.png)
+### Pause
+![Pause](img/pause.png)
 ### Game over
 ![Game over](img/gameover.png)
+### Court measurements
+![Court measurements](img/game-dimensions.png)

@@ -7,6 +7,8 @@ Final delivery.
 ### Added
 - Return to the menu with `M` (or `Esc`) from the game over screen.
 - Unit tests for the opponent (`tests.py`, #19), the game logic (`tests_game.py`) and saving (`tests_savegame.py`): 33 tests.
+- Final IEEE paper, technical report, poster and slides in `docs/report/`; week 8 checkpoint in `docs/checkpoint/`.
+- Court diagram with measurements (`docs/img/game-dimensions.png`) and pause screenshot (`docs/img/pause.png`).
 - Bot-vs-bot experiment `experiments/bot_vs_bot.py` and its results in `results/bot_vs_bot.csv` and `docs/testing.md`.
 - Algorithm documentation with pseudocode and complexity (`docs/algorithm.md`).
 - References list (`references/README.md`).
@@ -19,6 +21,8 @@ Final delivery.
 - `draw_menu` receives the list of options; `Esc` no longer quits during a match.
 - `.gitignore` ignores `data/savegame.json`.
 - Rules, design and testing docs updated for the pause menu and saved matches.
+- `src/test_game.py` renamed to `src/tests_game.py` so the test command finds it.
+- Screenshots in `docs/img/` updated to the final game (difficulty selector, score to 5, `M: MENU`).
 ### Fixed
 - `Paddle.move` docstring had up and down reversed.
 
